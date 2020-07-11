@@ -1,4 +1,4 @@
-## AWS VPC
+# **AWS VPC**
 > AWS VPC (Virtual Private Cloud) is a network service(NaaS) provided by the Amazon Web Services to launch your own network and can use all the resources from the amazon.It's the similar architecture that you construct in your own datacentre.It is the networking layer for Amazon EC2.It is isolated from other VPCs in the AWS Cloud. You can launch your AWS resources, such as Amazon EC2 instances, into your VPC. You can specify an IP address range for the VPC, add subnets, associate security groups, and configure route tables.
 
 ![vpcarch](https://docs.aws.amazon.com/vpc/latest/userguide/images/vpc-endpoint-privatelink-diagram.png)
@@ -13,7 +13,7 @@
 ***
 
 
-### Creating a VPC
+### CREATING A VPC
 
 here, you'll have to mention the range of IP for your VPC.We are going to implement it by using terraform.The below code helps us to create a VPC.You could also set tags of your own for easy management.
 
@@ -59,3 +59,6 @@ here, you'll have to mention the range of IP for your VPC.We are going to implem
         Name = "public"
       }
     }
+
+
+***
