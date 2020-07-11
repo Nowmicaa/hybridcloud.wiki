@@ -62,3 +62,17 @@ here, you'll have to mention the range of IP for your VPC.We are going to implem
 
 
 ***
+
+### CREATING AN INTERNET GATEWAY
+
+    resource "aws_internet_gateway" "gw" {
+      vpc_id = "vpc-017bb73722cdff849"
+
+      tags = {
+        Name = "mygateway"
+      }
+    }
+
+
+***
+
