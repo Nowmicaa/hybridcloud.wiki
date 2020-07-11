@@ -31,4 +31,31 @@ here, you'll have to mention the range of IP for your VPC.We are going to implem
       }
     }
 
+
+
 ![createvpc](file:///C:/Users/Administrator/Pictures/Screenshots/Screenshot%20(15).png)
+
+
+
+***
+
+### CREATING SUBNET
+
+    resource "aws_subnet" "private" {
+      vpc_id     = "vpc-017bb73722cdff849"
+      cidr_block = "192.152.1.0/24"
+
+      tags = {
+        Name = "private"
+      }
+    }
+
+
+    resource "aws_subnet" "public" {
+      vpc_id     = "vpc-017bb73722cdff849"
+      cidr_block = "192.152.2.0/24"
+
+      tags = {
+        Name = "public"
+      }
+    }
