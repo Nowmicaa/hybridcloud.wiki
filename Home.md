@@ -1,4 +1,5 @@
-# **AWS VPC**
+## AWS VPC[task 3 and 4 combined]
+![wr](https://i0.wp.com/comtechies.com/wp-content/uploads/2016/03/Setting-up-WordPress-on-Amazon-ec2.jpg?resize=725%2C430&ssl=1)
 > AWS VPC (Virtual Private Cloud) is a network service(NaaS) provided by the Amazon Web Services to launch your own network and can use all the resources from the amazon.It's the similar architecture that you construct in your own datacentre.It is the networking layer for Amazon EC2.It is isolated from other VPCs in the AWS Cloud. You can launch your AWS resources, such as Amazon EC2 instances, into your VPC. You can specify an IP address range for the VPC, add subnets, associate security groups, and configure route tables.
 
 ![vpcarch](https://docs.aws.amazon.com/vpc/latest/userguide/images/vpc-endpoint-privatelink-diagram.png)
@@ -14,6 +15,7 @@
 
 
 ### CREATING A VPC
+![vp](https://docs.aws.amazon.com/vpc/latest/userguide/images/virtual-private-gateway-diagram.png)
 
 here, you'll have to mention the range of IP for your VPC.We are going to implement it by using terraform.The below code helps us to create a VPC.You could also set tags of your own for easy management.
 
@@ -31,16 +33,10 @@ here, you'll have to mention the range of IP for your VPC.We are going to implem
       }
     }
 
-
-
-![createvpc](file:///C:/Users/Administrator/Pictures/Screenshots/Screenshot%20(15).png)
-
-
-
 ***
 
 ### CREATING SUBNET
-
+![h](https://i.pinimg.com/originals/3f/89/72/3f897292618f35df432af951e451682d.png)
     resource "aws_subnet" "private" {
       vpc_id     = "vpc-017bb73722cdff849"
       cidr_block = "192.152.1.0/24"
@@ -191,6 +187,42 @@ Here we are going to create separate security groups for the webserver as well a
         Name = "mysql"
       }
     }
+
+***
+
+> In order to run these commands successfully we,ll have to validate it and check whether the plugins are suitable.So we could run the below commands.
+
+`terraform init`
+
+`terraform validate`
+
+> We should save the above config file in the .tf format so, save them with extension .tf.,
+> The below command runs the commands in the config files,
+
+`terraform apply`
+
+***
+### TASK FOUR[ADDITIONAL]
+Here we have a provision to attach a gateway to the private subnet to access the the internet it is referred to as the NAT gateway.We should have an elastic IP address to have a NAT gateway so, we should create an EIP.
+the following config file helps us in creating a NAT gateway and EIP.
+
+    resource "aws_eip" "elasip" {
+      instance = "${aws_instance.sql.id}"
+      vpc      = true
+    }
+
+    resource "aws_nat_gateway" "ngw" {
+      allocation_id = "${aws_eip.elasip.id}"
+      subnet_id     = "${aws_subnet.prta.id}"
+
+      tags = {
+        Name = "gw NAT"
+      }
+    }
+
+
+
+
 
 
 
