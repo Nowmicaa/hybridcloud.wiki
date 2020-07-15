@@ -170,28 +170,16 @@ Here we are going to create separate security groups for the webserver as well a
 ***
 
 ### CREATING SEPARATE INSTANCES FOR WORDPRESS AND MySQL 
-
-    resource "aws_instance" "webserver" {
-      ami           = "ami-08706cb5f68222d09"
-      instance_type = "t2.micro"
-      key_name = "demokey"
+    resource "aws_launch_template" "webserver" {
+  
+      name_prefix            = "wordpress"
+      image_id               = "ami-00aa4671cbf840d82"
+      instance_type          = "t3.micro"
+      key_name               = "demokey"
       vpc_security_group_ids = "${aws_security_group.allow.id}"
       subnet_id = "${aws_subnet.puta.id}"
-      tags = {
-        Name = "wordpress"
       }
-      provisioner "remote-exec" {
-        inline = [
-          "sudo yum install httpd php git -y",
-          "sudo systemctl restart httpd",
-          "sudo systemctl enable httpd"
-        ]
-      }
-
-    }
-
-
-
+    
 
     resource "aws_instance" "sql" {
       ami           = "ami-08706cb5f68222d09"
