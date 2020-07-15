@@ -76,3 +76,133 @@ here, you'll have to mention the range of IP for your VPC.We are going to implem
 
 ***
 
+### CREATING SECURITY GROUPS
+
+Here we are going to create separate security groups for the webserver as well as MySQL
+
+    resource "aws_security_group" "allow_tls" {
+      name        = "sg1"
+      description = "Allow TLS inbound traffic"
+      vpc_id      = "${aws_vpc.tv.id}"
+
+      ingress {
+        description = "TLS from VPC"
+        from_port   = 22
+        to_port     = 22
+        protocol    = "tcp"
+        cidr_blocks = [aws_subnet.puta.cidr_block]
+      }
+
+      egress {
+        from_port   = 0
+        to_port     = 0
+        protocol    = "-1"
+        cidr_blocks = ["0.0.0.0/0"]
+      }
+
+      tags = {
+        Name = "allow_tls"
+      }
+    }
+
+
+
+    resource "aws_security_group" "allow" {
+      name        = "sg2"
+      description = "Allow TLS inbound traffic"
+      vpc_id      = "${aws_vpc.tv.id}"
+
+     ingress {
+        description = "allow https"
+        from_port   = 443
+        to_port     = 443
+        protocol    = "tcp"
+        cidr_blocks = ["0.0.0.0/0"]
+      }
+
+    ingress {
+        description = "allow http"
+        from_port   = 80
+        to_port     = 80
+        protocol    = "tcp"
+        cidr_blocks = ["0.0.0.0/0"]
+      }
+
+    egress {
+        from_port   = 0
+        to_port     = 0
+        protocol    = "-1"
+        cidr_blocks = ["0.0.0.0/0"]
+      }
+
+      tags = {
+        Name = "wordpress securitygroup"
+      }
+    }
+
+***
+
+### CREATNG ROUTE TABLE AND ASSOCIATING IT WITH PUBLIC SUBNET
+
+     resource "aws_route_table" "rt" {
+      vpc_id = "${aws_vpc.tv.id}"
+
+      route {
+        cidr_block = "0.0.0.0/0"
+        gateway_id = "${aws_internet_gateway.gw.id}"
+      }
+
+  
+      tags = {
+        Name = "taskroutetable"
+      }
+    }
+
+
+
+
+    resource "aws_route_table_association" "a" {
+      subnet_id      = "${aws_subnet.puta.id}"
+      route_table_id = "${aws_route_table.rt.id}"
+    }
+
+
+***
+
+### CREATING SEPARATE INSTANCES FOR WORDPRESS AND MySQL 
+
+    resource "aws_instance" "webserver" {
+      ami           = "ami-08706cb5f68222d09"
+      instance_type = "t2.micro"
+      key_name = "demokey"
+      vpc_security_group_ids = "${aws_security_group.allow.id}"
+      subnet_id = "${aws_subnet.puta.id}"
+      tags = {
+        Name = "wordpress"
+      }
+      provisioner "remote-exec" {
+        inline = [
+          "sudo yum install httpd php git -y",
+          "sudo systemctl restart httpd",
+          "sudo systemctl enable httpd"
+        ]
+      }
+
+    }
+
+
+
+
+    resource "aws_instance" "sql" {
+      ami           = "ami-08706cb5f68222d09"
+      instance_type = "t2.micro"
+      key_name = "demokey"
+      vpc_security_group_ids = "${aws_security_group.allow_tls.id}"
+      subnet_id = "${aws_subnet.prta.id}"
+      tags = {
+        Name = "mysql"
+      }
+    }
+
+
+
