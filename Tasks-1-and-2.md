@@ -34,3 +34,27 @@ To create an application we need an OS,we get this resource from the AWS EC2 ins
 
 ### CREATING A SECURITY GROUP
 
+resource "aws_security_group" "sgt1" {
+  name        = "allow_tls"
+  description = "Allow inbound traffic"
+  vpc_id      = "vpc-19e7fa71"
+
+  ingress {
+    description = "TLS from VPC"
+    from_port   = 80
+    to_port     = 80
+    protocol    = "http"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  egress {
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  tags = {
+    Name = "mysg"
+  }
+}
