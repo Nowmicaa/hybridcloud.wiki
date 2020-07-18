@@ -34,27 +34,62 @@ To create an application we need an OS,we get this resource from the AWS EC2 ins
 
 ### CREATING A SECURITY GROUP
 
-resource "aws_security_group" "sgt1" {
-  name        = "allow_tls"
-  description = "Allow inbound traffic"
-  vpc_id      = "vpc-19e7fa71"
+    resource "aws_security_group" "sgt1" {
+      name        = "allow_tls"
+      description = "Allow inbound traffic"
+      vpc_id      = "vpc-19e7fa71"
 
-  ingress {
-    description = "TLS from VPC"
-    from_port   = 80
-    to_port     = 80
-    protocol    = "http"
-    cidr_blocks = ["0.0.0.0/0"]
-  }
+      ingress {
+        description = "TLS from VPC"
+        from_port   = 80
+        to_port     = 80
+        protocol    = "http"
+        cidr_blocks = ["0.0.0.0/0"]
+      }
 
-  egress {
-    from_port   = 0
-    to_port     = 0
-    protocol    = "-1"
-    cidr_blocks = ["0.0.0.0/0"]
-  }
+      egress {
+        from_port   = 0
+        to_port     = 0
+        protocol    = "-1"
+        cidr_blocks = ["0.0.0.0/0"]
+      }
 
-  tags = {
-    Name = "mysg"
-  }
-}
+      tags = {
+        Name = "mysg"
+      }
+    }
+
+
+***
+### CREATING AN INSTANCE
+
+    resource "aws_instance" "web" {
+      ami           = "ami-0732b62d310b80e97"
+      instance_type = "t2.micro"
+      key_name = "task"
+      security_groups = "${aws_security_group.sgt1.id}"
+      tags = {
+        Name = "task"
+      }
+    }
+
+***
+
+### CREARING AN EBS VOLUME AND ATTACHING IT TO THE INSTANCE
+
+    resource "aws_ebs_volume" "example" {
+      availability_zone = "ap-south-1a"
+      size              = 10
+  
+      tags = {
+        Name = "taskebs"
+      }
+    }
+
+    resource "aws_volume_attachment" "ebs_att" {
+      device_name = "/var/www/html"
+      volume_id   = "${aws_ebs_volume.example.id}"
+      instance_id = "${aws_instance.web.id}"
+    }
+
+***
