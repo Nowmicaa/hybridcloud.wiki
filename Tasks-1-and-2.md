@@ -93,3 +93,25 @@ To create an application we need an OS,we get this resource from the AWS EC2 ins
     }
 
 ***
+### CREATING AN S3 BUCKET AND ADDING IMAGES TO IT
+
+    resource "aws_s3_bucket" "bucket" {
+      bucket = "mybucket"
+      acl    = "public-read"
+
+      versioning {
+        enabled = true
+      }
+    }
+
+
+    //adding file to s3 bucket
+
+    resource "aws_s3_bucket_object" "object" {
+      bucket = "mybucket"
+      key    = "picture"
+      source = "C:/Users/Administrator/Downloads/beagle.jpg"
+      acl = "public_read"
+
+    }
+
