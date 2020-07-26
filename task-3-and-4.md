@@ -1,4 +1,10 @@
 ## AWS VPC[task 3 and 4 combined]
+
+
+***
+> Here in this task we are going to create a web portal with utmost security.We are going to use Wordpress and MySQL database server,where the database shoul not be accessible to the public due to the critical data present,whereas the wordpress is accessible to the clients.
+
+
 ![wr](https://i0.wp.com/comtechies.com/wp-content/uploads/2016/03/Setting-up-WordPress-on-Amazon-ec2.jpg?resize=725%2C430&ssl=1)
 > AWS VPC (Virtual Private Cloud) is a network service(NaaS) provided by the Amazon Web Services to launch your own network and can use all the resources from the amazon.It's the similar architecture that you construct in your own datacentre.It is the networking layer for Amazon EC2.It is isolated from other VPCs in the AWS Cloud. You can launch your AWS resources, such as Amazon EC2 instances, into your VPC. You can specify an IP address range for the VPC, add subnets, associate security groups, and configure route tables.
 
