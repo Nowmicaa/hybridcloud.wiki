@@ -1,3 +1,5 @@
+
+***
 ## CREATING AN APPLICATION USING TERRAFORM[task 1 and 2 combined]
 
 ![q](https://miro.medium.com/max/1364/0*2ui893KAwAT_F9wz.gif)
@@ -218,3 +220,32 @@ To create an application we need an OS,we get this resource from the AWS EC2 ins
        viewer_certificate {
          cloudfront_default_certificate = true
       }
+
+
+***
+### CREATION OF EFS AND MOUNTING IT
+
+resource "aws_efs_file_system" "file" {
+  creation_token = "myproduct"
+
+  tags = {
+    Name = "MyProduct"
+  }
+}
+
+
+resource "aws_efs_mount_target" "mount" {
+  file_system_id = aws_efs_file_system.file.id
+  subnet_id      = aws_subnet.alpha.id
+}
+
+resource "aws_vpc" "foo" {
+  cidr_block = "10.0.0.0/16"
+}
+
+resource "aws_subnet" "alpha" {
+  vpc_id            = aws_vpc.foo.id
+  availability_zone = "ap-south-1a"
+  cidr_block        = "10.0.1.0/24"
+}
+
